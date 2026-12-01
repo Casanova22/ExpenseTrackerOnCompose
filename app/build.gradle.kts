@@ -61,9 +61,10 @@ dependencies {
 
     implementation("androidx.navigation:navigation-compose:2.7.1")
 
-    implementation(platform("io.insert-koin:koin-bom:4.1.1"))
-    implementation("io.insert-koin:koin-android")
-    implementation("io.insert-koin:koin-android-compose")
+    val koinVersion = "3.5.6"
+
+    implementation("io.insert-koin:koin-android:$koinVersion")
+    implementation("io.insert-koin:koin-androidx-compose:$koinVersion")
 
     implementation("com.google.accompanist:accompanist-systemuicontroller:0.30.0")
     implementation("androidx.compose.material:material:1.4.0")

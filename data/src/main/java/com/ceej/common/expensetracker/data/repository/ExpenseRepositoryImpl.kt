@@ -11,6 +11,7 @@ import io.ktor.client.request.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import java.io.IOException
+import kotlin.collections.map
 
 class ExpenseRepositoryImpl : ExpenseRepository {
     private val client = KtorClient.httpClient
