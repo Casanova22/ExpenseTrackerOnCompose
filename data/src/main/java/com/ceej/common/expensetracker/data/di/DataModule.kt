@@ -8,6 +8,7 @@ import com.ceej.common.expensetracker.data.supabase.SupabaseClientProvider
 import io.github.jan.supabase.SupabaseClient
 import org.koin.dsl.module
 
+
 val dataModule = module {
 
     single<SupabaseClient>{

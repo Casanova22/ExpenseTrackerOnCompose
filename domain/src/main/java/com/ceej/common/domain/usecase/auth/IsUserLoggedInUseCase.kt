@@ -6,7 +6,7 @@ class IsUserLoggedInUseCase(
     private val authRepository: AuthRepository
 ) {
 
-    operator fun invoke(): Boolean {
+    suspend operator fun invoke(): Boolean {
         return authRepository.isUserLoggedIn()
     }
 }
