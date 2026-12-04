@@ -59,6 +59,9 @@ class DefaultRootComponent(
                     },
                     onBack = {
                         navigation.pop()
+                    },
+                    onClose = {
+                        navigation.pop()
                     }
                 )
             )
