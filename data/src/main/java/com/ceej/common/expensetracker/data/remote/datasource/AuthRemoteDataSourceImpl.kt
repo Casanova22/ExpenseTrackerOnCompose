@@ -34,7 +34,7 @@ class AuthRemoteDataSourceImpl(
         }
     }
 
-    override suspend fun signIn(
+    override suspend fun logIn(
         email: String,
         password: String
     ) {

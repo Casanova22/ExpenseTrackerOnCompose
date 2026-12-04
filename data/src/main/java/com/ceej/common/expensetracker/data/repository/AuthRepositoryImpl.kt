@@ -19,12 +19,12 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun signIn(
+    override suspend fun logIn(
         email: String,
         password: String
     ): Result<Unit> {
         return runCatching {
-            authRemoteDataSource.signIn(
+            authRemoteDataSource.logIn(
                 email = email,
                 password = password
             )
