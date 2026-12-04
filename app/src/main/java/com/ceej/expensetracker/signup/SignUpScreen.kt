@@ -55,9 +55,9 @@ import androidx.compose.ui.unit.sp
 import org.koin.androidx.compose.koinViewModel
 import com.ceej.expensetracker.R
 import com.ceej.expensetracker.composables.SignUpDialog
-import com.ceej.expensetracker.utils.ButtonColors
-import com.ceej.expensetracker.utils.Fonts
 import com.ceej.expensetracker.signup.component.SignUpComponent
+import com.ceej.expensetracker.ui.theme.ButtonColors
+import com.ceej.expensetracker.ui.theme.Fonts
 import com.ceej.jc.expensetracker.signup.SignUpViewModel
 
 @Composable
