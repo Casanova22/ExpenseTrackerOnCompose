@@ -40,5 +40,4 @@ fun AuthBackground(
         )
         content()
     }
-    TODO("DARK MODE IMPLEMENTATION PLS CONTINUE")
 }
