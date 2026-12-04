@@ -1,6 +1,7 @@
 package di
 
 import com.ceej.common.domain.usecase.auth.IsUserLoggedInUseCase
+import com.ceej.common.domain.usecase.auth.LogInUseCase
 import com.ceej.common.domain.usecase.auth.SignInUseCase
 import com.ceej.common.domain.usecase.auth.SignOutUseCase
 import com.ceej.common.domain.usecase.auth.SignUpUseCase
@@ -14,7 +15,7 @@ val domainModule = module {
         )
     }
     factory {
-        SignInUseCase(
+        LogInUseCase(
             authRepository = get()
         )
     }

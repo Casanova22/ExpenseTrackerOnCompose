@@ -9,7 +9,7 @@ interface AuthRemoteDataSource  {
         password: String
     )
 
-    suspend fun signIn(
+    suspend fun logIn(
         email: String,
         password: String
     )

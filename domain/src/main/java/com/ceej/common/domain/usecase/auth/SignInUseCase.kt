@@ -10,7 +10,7 @@ class SignInUseCase(
         email: String,
         password: String
     ): Result<Unit> {
-        return authRepository.signIn(
+        return authRepository.logIn(
             email = email,
             password = password
         )

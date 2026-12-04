@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -40,6 +41,10 @@ fun splashScreen(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val view = LocalView.current
+    val context = LocalContext.current
+    val versionName = context.packageManager
+        .getPackageInfo(context.packageName, 0)
+        .versionName
 
     DisposableEffect(view) {
         val window = (view.context as Activity).window
@@ -68,7 +73,7 @@ fun splashScreen(
 
     LaunchedEffect(isNetworkAvailable) {
         if (isNetworkAvailable) {
-            delay(3000)
+            delay(7000)
             component.onFinished()
         }
     }
@@ -83,8 +88,7 @@ fun splashScreen(
                         colorScheme.secondaryContainer
                     )
                 )
-            ),
-        contentAlignment = Alignment.Center
+            )
     ) {
         Text(
             text = "Expense\n\nTracker",
@@ -94,8 +98,22 @@ fun splashScreen(
             textAlign = TextAlign.Center,
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(all = 16.dp),
+            modifier = Modifier
+                .align(Alignment.Center)
+                .padding(all = 16.dp),
             color = colorScheme.onPrimaryContainer
+        )
+
+        Text(
+            text = "Version $versionName",
+            fontFamily = FontFamily(
+                Font(R.font.varela_round)
+            ),
+            fontSize = 12.sp,
+            color = colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 32.dp)
         )
     }
 }

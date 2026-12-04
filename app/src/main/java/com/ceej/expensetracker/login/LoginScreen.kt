@@ -1,5 +1,6 @@
 package com.ceej.expensetracker.login
 
+import android.util.Patterns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -24,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,17 +52,34 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ceej.expensetracker.R
 import com.ceej.expensetracker.composables.AuthBackground
+import com.ceej.expensetracker.composables.ButtonStyle
+import com.ceej.expensetracker.composables.CustomButton
+import com.ceej.expensetracker.composables.CustomOutlinedTextField
+import com.ceej.expensetracker.composables.CustomPasswordTextField
 import com.ceej.expensetracker.login.component.LoginComponent
 import com.ceej.expensetracker.ui.theme.ButtonColors
 import com.ceej.expensetracker.ui.theme.Fonts
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun LoginScreen(
     component: LoginComponent,
-    viewModel: LoginViewModel = viewModel()
+    viewModel: LoginViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsState()
-    var passwordVisible by remember { mutableStateOf(false) }
+
+    val isFormValid =
+        state.email.isNotBlank() &&
+                Patterns.EMAIL_ADDRESS.matcher(state.email.trim()).matches() &&
+                state.password.isNotBlank()
+
+    var shakeTrigger by remember { mutableStateOf(0) }
+
+    LaunchedEffect(viewModel) {
+        viewModel.loginSuccess.collect {
+            component.onLoginClicked()
+        }
+    }
 
     AuthBackground {
         Column(
@@ -91,73 +110,68 @@ fun LoginScreen(
                     .padding(top = 40.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                OutlinedTextField(
+                CustomOutlinedTextField(
                     value = state.email,
-                    onValueChange = { viewModel.onEvent(LoginEvent.EmailChanged(it)) },
-                    label = {
-                        Text(
-                            text = "Email",
-                            style = TextStyle(fontFamily = FontFamily(Font(R.font.varela_round))),
-                            fontSize = 16.sp,
-                        )
+                    onValueChange = {
+                        viewModel.onEvent(LoginEvent.EmailChanged(it))
                     },
-                    singleLine = true,
-                    shape = RoundedCornerShape(30.dp),
+                    label = "Email",
                     modifier = Modifier.fillMaxWidth(),
-                    textStyle = Fonts.fontStyleAndSizeForOutlinedTextFields()
-                )
-
-                OutlinedTextField(
-                    modifier = Modifier.fillMaxWidth(),
-                    value = state.password,
-                    onValueChange = { viewModel.onEvent(LoginEvent.PasswordChanged(it)) },
-                    shape = RoundedCornerShape(30.dp),
-                    label = {
-                        Text(
-                            text = "Password",
-                            style = Fonts.appMainFont(),
-                            fontSize = 16.sp
-                        )
-                    },
-                    textStyle = Fonts.fontStyleAndSizeForOutlinedTextFields(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    visualTransformation = if (passwordVisible)
-                        VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        val image = if (passwordVisible) Icons.Filled.Visibility
-                        else Icons.Filled.VisibilityOff
-
-                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                            Icon(imageVector = image, contentDescription = null)
+                    isError = state.emailError != null,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email
+                    ),
+                    supportingText = {
+                        state.emailError?.let { error ->
+                            Text(
+                                text = error,
+                                color = MaterialTheme.colorScheme.error
+                            )
                         }
                     }
                 )
+
+                Column {
+                    CustomPasswordTextField(
+                        value = state.password,
+                        onValueChange = {
+                            viewModel.onEvent(LoginEvent.PasswordChanged(it))
+                        },
+                        label = "Password",
+                        modifier = Modifier.fillMaxWidth(),
+                        isError = state.passwordError != null
+                    )
+
+                    state.passwordError?.let { error ->
+                        Text(
+                            text = error,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                        )
+                    }
+                }
             }
 
-            Box(
+            CustomButton(
+                text = stringResource(id = R.string.log_in),
+                onClick = {
+                    if (!isFormValid) {
+                        shakeTrigger++
+                    }
+
+                    viewModel.logIn()
+                },
                 modifier = Modifier
                     .padding(top = 35.dp)
-                    .fillMaxWidth()
-                    .height(50.dp)
-                    .shadow(
-                        elevation = 5.dp, shape = RoundedCornerShape(20.dp), clip = true
-                    )
-                    .background(
-                        brush = ButtonColors.mainButtonGradient(),
-                        shape = RoundedCornerShape(20.dp)
-                    )
-                    .clickable { component.onLoginClicked() },
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(id = R.string.log_in),
-                    style = Fonts.appMainFont(),
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+                    .fillMaxWidth(),
+                enabled = !state.isLoading,
+                isLoading = state.isLoading,
+                loadingText = "Logging in...",
+                shouldBounce = isFormValid,
+                shakeTrigger = shakeTrigger,
+                buttonStyle = ButtonStyle.GRADIENT
+            )
 
             Spacer(modifier = Modifier.weight(1F))
             Row(

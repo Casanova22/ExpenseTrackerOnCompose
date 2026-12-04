@@ -7,7 +7,7 @@ interface AuthRepository {
         password: String
     ): Result<Unit>
 
-    suspend fun signIn(
+    suspend fun logIn(
         email: String,
         password: String
     ): Result<Unit>
