@@ -10,7 +10,7 @@ import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.stackAnimation
 import com.ceej.expensetracker.utils.NetworkConnectivityObserver
 import com.ceej.common.network.ConnectivityObserver
-import com.ceej.expensetracker.composables.NoInternetAlertDialog
+import com.ceej.expensetracker.composables.NetworkAlertDialog
 import com.ceej.expensetracker.login.LoginScreen
 import com.ceej.expensetracker.root.RootComponent
 import com.ceej.expensetracker.signup.SignUpScreen
@@ -25,15 +25,17 @@ fun RootContent(component: RootComponent) {
     }
 
     val status by connectivityObserver.observe().collectAsState(
-        initial = ConnectivityObserver.Status.Unavailable
+        initial = null
     )
 
-    val isNetworkAvailable = status == ConnectivityObserver.Status.Available
+    val isNetworkAvailable =
+        status == ConnectivityObserver.Status.Available
 
-    if (!isNetworkAvailable) {
-        NoInternetAlertDialog(
+    if (status == ConnectivityObserver.Status.Unavailable) {
+        NetworkAlertDialog(
+            title = "Network Error",
+            message = "No network detected. Please check your network connection",
             onDismissRequest = {
-                // Do nothing. Keep dialog open while no internet.
             }
         )
     }

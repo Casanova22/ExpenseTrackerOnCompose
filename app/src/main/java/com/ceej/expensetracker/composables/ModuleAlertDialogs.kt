@@ -1,3 +1,4 @@
+
 package com.ceej.expensetracker.composables
 
 import androidx.compose.material.AlertDialog
@@ -6,82 +7,100 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 
 @Composable
-fun WrongUsernameAlertDialog(onDismissRequest: () -> Unit) {
+fun ModuleAlertDialog(
+    title: String,
+    message: String,
+    onDismissRequest: () -> Unit,
+    confirmText: String?
+) {
     AlertDialog(
-        onDismissRequest = onDismissRequest,
         title = {
-            Text(text = "Wrong Username")
+            Text(text = title)
         },
         text = {
-            Text("The Username you entered is incorrect.")
+            Text(text = message)
         },
         confirmButton = {
-            Button(
-                onClick = onDismissRequest
-            ) {
-                Text("OK")
+            if (confirmText != null) {
+                Button(onClick = onDismissRequest) {
+                    Text(confirmText)
+                }
             }
-        }
-    )
+        },
+        onDismissRequest = onDismissRequest,
+
+        )
 }
 
-
+// LOGIN DIALOGS
 @Composable
-fun WrongPasswordAlertDialog(onDismissRequest: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        title = {
-            Text(text = "Wrong Password")
-        },
-        text = {
-            Text("The password you entered is incorrect.")
-        },
-        confirmButton = {
-            Button(
-                onClick = onDismissRequest
-            ) {
-                Text("OK")
-            }
-        }
-    )
-}
-
-@Composable
-fun NoInternetAlertDialog(onDismissRequest: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        title = {
-            Text(text = "Connection error")
-        },
-        text = {
-            Text("Please check your network connection")
-        },
-        confirmButton = {
-            Button(
-                onClick = onDismissRequest
-            ) {
-                Text("OK")
-            }
-        }
+fun WrongEmailAlertDialog(
+    title: String,
+    message: String,
+    confirmText: String,
+    onDismissRequest: () -> Unit) {
+    ModuleAlertDialog(
+        title = title,
+        message = message,
+        confirmText = confirmText,
+        onDismissRequest = onDismissRequest
     )
 }
 
 @Composable
-fun InputUsernameAndPasswordDialog(onDismissRequest: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismissRequest,
-        title = {
-            Text(text = "Login Error")
-        },
-        text = {
-            Text("Please enter your username and password.")
-        },
-        confirmButton = {
-            Button(
-                onClick = onDismissRequest
-            ) {
-                Text("OK")
-            }
-        }
+fun WrongPasswordAlertDialog(
+    title: String,
+    message: String,
+    confirmText: String,
+    onDismissRequest: () -> Unit) {
+    ModuleAlertDialog(
+        title = title,
+        message = message,
+        confirmText = confirmText,
+        onDismissRequest = onDismissRequest
+    )
+}
+
+@Composable
+fun InputEmailAndPasswordDialog(
+    title: String,
+    message: String,
+    confirmText: String,
+    onDismissRequest: () -> Unit) {
+        ModuleAlertDialog(
+            title = title,
+            message = message,
+            confirmText = confirmText,
+            onDismissRequest = onDismissRequest
+        )
+}
+
+// NETWORK DIALOG
+@Composable
+fun NetworkAlertDialog(
+    title: String,
+    message: String,
+    onDismissRequest: () -> Unit) {
+    ModuleAlertDialog(
+        title = title,
+        message= message,
+        confirmText = null,
+        onDismissRequest = onDismissRequest
+    )
+}
+
+// REGISTRATION DIALOG
+@Composable
+fun SignUpDialog(
+    title: String,
+    message: String,
+    confirmText: String,
+    onDismissRequest: () -> Unit
+) {
+    ModuleAlertDialog(
+        title = title,
+        message = message,
+        confirmText = confirmText,
+        onDismissRequest = onDismissRequest
     )
 }

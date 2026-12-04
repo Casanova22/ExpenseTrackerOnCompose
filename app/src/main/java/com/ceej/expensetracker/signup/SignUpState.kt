@@ -11,5 +11,12 @@ data class SignUpState(
     val usernameError: UsernameValidationState = UsernameValidationState(),
     val passwordError: PasswordValidationState = PasswordValidationState(),
     val isEmailValid: Boolean = true,
-    val isLoading: Boolean = false
+    val isLoading: Boolean = false,
+    val signUpResults: SignUpResults? = null
 )
+
+enum class SignUpResults {
+    SIGN_UP_SUCCESS,
+    EMAIL_ALREADY_REGISTERED,
+    GENERAL_ERROR
+}

@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -27,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,8 +52,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.androidx.compose.koinViewModel
 import com.ceej.expensetracker.R
+import com.ceej.expensetracker.composables.SignUpDialog
 import com.ceej.expensetracker.utils.ButtonColors
 import com.ceej.expensetracker.utils.Fonts
 import com.ceej.expensetracker.signup.component.SignUpComponent
@@ -61,13 +63,21 @@ import com.ceej.jc.expensetracker.signup.SignUpViewModel
 @Composable
 fun SignUpScreen(
     component: SignUpComponent,
-    viewModel: SignUpViewModel = viewModel()
+    viewModel: SignUpViewModel = koinViewModel()
 ) {
+
     val state by viewModel.state.collectAsState()
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
     val bothPasswordsFilled = state.password.isNotEmpty() && state.confirmPassword.isNotEmpty()
     val passwordsMatch = state.password == state.confirmPassword
+
+    DisposableEffect(viewModel) {
+        onDispose {
+            viewModel.onEvent(SignUpEvent.SignUpFieldsCleared)
+            viewModel.onEvent(SignUpEvent.SignUpResultUpdated(null))
+        }
+    }
 
     Box(
         modifier = Modifier
@@ -83,14 +93,6 @@ fun SignUpScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (state.isLoading) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .wrapContentHeight()
-                        .align(Alignment.CenterHorizontally)
-                )
-            }
 
             OutlinedTextField(
                 value = state.email,
@@ -116,8 +118,8 @@ fun SignUpScreen(
                 onValueChange = { viewModel.onEvent(SignUpEvent.PasswordChanged(it)) },
                 label = { Text("Password", style = TextStyle(fontFamily = FontFamily(Font(R.font.varela_round))), fontSize = 16.sp) },
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 16.dp),
+                    .fillMaxWidth(),
+                /*.padding(top = 16.dp),*/
                 visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 isError = !state.passwordError.passwordSuccessful && state.password.isNotEmpty(),
                 trailingIcon = {
@@ -181,6 +183,7 @@ fun SignUpScreen(
             }
 
             Spacer(modifier = Modifier.weight(15F))
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -190,9 +193,7 @@ fun SignUpScreen(
                         shape = RoundedCornerShape(20.dp)
                     )
                     .clickable {
-                        if (state.isEmailValid && state.passwordError.passwordSuccessful) {
-                            component.onSignUpClicked()
-                        }
+                        viewModel.signUp()
                     },
                 contentAlignment = Alignment.Center
             ) {
@@ -207,6 +208,7 @@ fun SignUpScreen(
             }
 
             Spacer(modifier = Modifier.weight(1F))
+
             Text(
                 text = stringResource(id = R.string.eula_privacy),
                 fontFamily = FontFamily(Font(R.font.varela_round)),
@@ -216,9 +218,77 @@ fun SignUpScreen(
                 textAlign = TextAlign.Center
             )
         }
+
+        if (state.isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.60f)),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier
+                        .size(40.dp),
+                    strokeWidth = 3.dp
+
+
+                )
+            }
+        }
+
+        state.signUpResults?.let { errorType ->
+            val (title, message, confirmText) = when (errorType) {
+                SignUpResults.SIGN_UP_SUCCESS -> Triple(
+                    "Registration Successful",
+                    "Registration completed successfully. you may now log in using your registered credentials.",
+                    "Back to Login"
+                )
+
+                SignUpResults.EMAIL_ALREADY_REGISTERED -> Triple(
+                    "Account already exists",
+                    "This email is already registered. Please log in using your existing account.",
+                    "Back to login"
+                )
+
+                SignUpResults.GENERAL_ERROR -> Triple(
+                    "Registration failed.",
+                    "We couldn't complete your registration. Please try again.",
+                    "Close"
+                )
+            }
+
+            SignUpDialog(
+                title = title,
+                message = message,
+                confirmText = confirmText,
+                onDismissRequest =  {
+                    when(errorType) {
+                        SignUpResults.SIGN_UP_SUCCESS -> {
+                            viewModel.onEvent(
+                                SignUpEvent.SignUpResultUpdated(null)
+                            )
+                            component.onBackClicked()
+                        }
+
+                        SignUpResults.EMAIL_ALREADY_REGISTERED -> {
+                            viewModel.onEvent(
+                                SignUpEvent.SignUpResultUpdated(null)
+                            )
+                            component.onBackClicked()
+                        }
+
+                        SignUpResults.GENERAL_ERROR -> {
+                            viewModel.onEvent(
+                                SignUpEvent.SignUpResultUpdated(null)
+                            )
+                            component.onCloseDialog()
+                        }
+                    }
+                }
+            )
+        }
     }
 }
-
 @Composable
 fun ConditionContainer(condition: String, check: Boolean, isError: Boolean) {
     val rotation = remember { Animatable(0f) }
