@@ -49,9 +49,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ceej.expensetracker.R
+import com.ceej.expensetracker.composables.AuthBackground
 import com.ceej.expensetracker.login.component.LoginComponent
-import com.ceej.expensetracker.utils.ButtonColors
-import com.ceej.expensetracker.utils.Fonts
+import com.ceej.expensetracker.ui.theme.ButtonColors
+import com.ceej.expensetracker.ui.theme.Fonts
 
 @Composable
 fun LoginScreen(
@@ -61,14 +62,7 @@ fun LoginScreen(
     val state by viewModel.state.collectAsState()
     var passwordVisible by remember { mutableStateOf(false) }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .paint(
-                painter = painterResource(id = R.drawable.app_bg),
-                contentScale = ContentScale.FillBounds
-            )
-    ) {
+    AuthBackground {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -100,11 +94,13 @@ fun LoginScreen(
                 OutlinedTextField(
                     value = state.email,
                     onValueChange = { viewModel.onEvent(LoginEvent.EmailChanged(it)) },
-                    label = { Text(
-                        text = "Email",
-                        style = TextStyle(fontFamily = FontFamily(Font(R.font.varela_round))),
-                        fontSize = 16.sp,
-                    )},
+                    label = {
+                        Text(
+                            text = "Email",
+                            style = TextStyle(fontFamily = FontFamily(Font(R.font.varela_round))),
+                            fontSize = 16.sp,
+                        )
+                    },
                     singleLine = true,
                     shape = RoundedCornerShape(30.dp),
                     modifier = Modifier.fillMaxWidth(),
@@ -116,11 +112,13 @@ fun LoginScreen(
                     value = state.password,
                     onValueChange = { viewModel.onEvent(LoginEvent.PasswordChanged(it)) },
                     shape = RoundedCornerShape(30.dp),
-                    label = { Text(
-                        text = "Password",
-                        style = Fonts.appMainFont(),
-                        fontSize = 16.sp
-                    ) },
+                    label = {
+                        Text(
+                            text = "Password",
+                            style = Fonts.appMainFont(),
+                            fontSize = 16.sp
+                        )
+                    },
                     textStyle = Fonts.fontStyleAndSizeForOutlinedTextFields(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -130,7 +128,7 @@ fun LoginScreen(
                         val image = if (passwordVisible) Icons.Filled.Visibility
                         else Icons.Filled.VisibilityOff
 
-                        IconButton(onClick = { passwordVisible = !passwordVisible}) {
+                        IconButton(onClick = { passwordVisible = !passwordVisible }) {
                             Icon(imageVector = image, contentDescription = null)
                         }
                     }

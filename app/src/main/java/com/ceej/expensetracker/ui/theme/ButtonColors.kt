@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.utils
+package com.ceej.expensetracker.ui.theme
 
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -9,7 +9,7 @@ object ButtonColors {
 
     fun mainButtonGradient(): Brush {
         return Brush.linearGradient(
-            colors = listOf(Color(0xFF48908B), Color(0xFF62A8A3)),
+            colors = listOf(Color(0xFF526B54), Color(0xFF71896C)),
             start = Offset(0F, 0F),
             end = Offset(1000F, 1000F)
         )

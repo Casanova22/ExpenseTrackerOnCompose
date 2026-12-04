@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.utils
+package com.ceej.expensetracker.ui.theme
 
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
