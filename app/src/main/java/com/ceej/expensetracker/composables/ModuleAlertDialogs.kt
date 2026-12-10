@@ -13,20 +13,10 @@ fun ModuleAlertDialog(
     onDismissRequest: () -> Unit,
     confirmText: String?
 ) {
-    AlertDialog(
-        title = {
-            Text(text = title)
-        },
-        text = {
-            Text(text = message)
-        },
-        confirmButton = {
-            if (confirmText != null) {
-                Button(onClick = onDismissRequest) {
-                    Text(confirmText)
-                }
-            }
-        },
+    CustomDialogCard(
+        title = title,
+        message = message,
+        confirmText = confirmText,
         onDismissRequest = onDismissRequest,
 
         )
@@ -34,25 +24,12 @@ fun ModuleAlertDialog(
 
 // LOGIN DIALOGS
 @Composable
-fun WrongEmailAlertDialog(
+fun InvalidCredentialsAlertDialog(
     title: String,
     message: String,
     confirmText: String,
-    onDismissRequest: () -> Unit) {
-    ModuleAlertDialog(
-        title = title,
-        message = message,
-        confirmText = confirmText,
-        onDismissRequest = onDismissRequest
-    )
-}
-
-@Composable
-fun WrongPasswordAlertDialog(
-    title: String,
-    message: String,
-    confirmText: String,
-    onDismissRequest: () -> Unit) {
+    onDismissRequest: () -> Unit
+) {
     ModuleAlertDialog(
         title = title,
         message = message,
