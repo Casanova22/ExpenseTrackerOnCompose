@@ -1,6 +1,7 @@
 
 package com.ceej.expensetracker
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -44,10 +46,13 @@ fun RootContent(component: RootComponent) {
         initial = null
     )
 
+    LaunchedEffect(status) {
+        Log.d("NetworkDebug", "Connectivity status: $status")
+    }
     val isNetworkAvailable =
         status == ConnectivityObserver.Status.Available
 
-    if (status == ConnectivityObserver.Status.Unavailable) {
+    if (status != null && !isNetworkAvailable) {
         NetworkAlertDialog(
             title = "Network Error",
             message = "No network detected. Please check your network connection",
