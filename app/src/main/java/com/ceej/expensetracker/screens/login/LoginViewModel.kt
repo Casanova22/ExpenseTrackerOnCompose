@@ -4,6 +4,8 @@ import android.util.Log
 import android.util.Patterns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ceej.common.domain.exception.InvalidCredentialsException
+import com.ceej.common.domain.exception.RequestTimeoutException
 import com.ceej.common.domain.usecase.auth.LogInUseCase
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,9 +20,10 @@ class LoginViewModel(
     private val logInUseCase: LogInUseCase,
     private val reducer: LoginReducer = LoginReducer()
 ) : ViewModel() {
-
     companion object {
         private const val TAG = "LOGIN_VIEWMODEL"
+        private const val INVALID_CREDENTIALS = "INVALID_CREDENTIALS"
+        private const val REQUEST_TIMEOUT = "REQUEST_TIMEOUT"
     }
 
     private val _state = MutableStateFlow(LoginState())
@@ -105,18 +108,24 @@ class LoginViewModel(
                     onEvent(LoginEvent.LoadingChanged(false))
                     _loginSuccess.emit(Unit)
                 },
+
                 onFailure = { exception ->
                     Log.e(TAG, "Login failed: ${exception.message}", exception)
 
                     onEvent(LoginEvent.LoadingChanged(false))
-                    onEvent(
-                        LoginEvent.ErrorOccurred(
-                            exception.localizedMessage
-                                ?: "Unable to log in. Please try again."
-                        )
-                    )
+
+                    val errorMessage = when (exception) {
+                        is InvalidCredentialsException -> INVALID_CREDENTIALS
+                        is RequestTimeoutException -> REQUEST_TIMEOUT
+                        else -> exception.localizedMessage
+                            ?: "Unable to log in. Please try again."
+                    }
+
+                    onEvent(LoginEvent.ErrorOccurred(errorMessage))
                 }
             )
         }
     }
 }
+
+

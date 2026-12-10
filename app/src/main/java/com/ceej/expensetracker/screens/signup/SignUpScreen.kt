@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -93,7 +94,8 @@ fun SignUpScreen(
                             color = Color.Red
                         )
                     }
-                }
+                },
+                enabled = !state.isLoading
             )
 
             CustomPasswordTextField(
@@ -104,7 +106,8 @@ fun SignUpScreen(
                 label = "Password",
                 modifier = Modifier.fillMaxWidth(),
                 isError = !state.passwordError.passwordSuccessful &&
-                        state.password.isNotEmpty()
+                        state.password.isNotEmpty(),
+                enabled = !state.isLoading
             )
 
             CustomPasswordTextField(
@@ -115,7 +118,8 @@ fun SignUpScreen(
                 label = "Confirm Password",
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 16.dp)
+                    .padding(top = 16.dp),
+                enabled = !state.isLoading
             )
 
             Column(modifier = Modifier.padding(top = 20.dp)) {

@@ -1,7 +1,11 @@
 package com.ceej.common.expensetracker.data.repository
 
+import com.ceej.common.domain.exception.InvalidCredentialsException
 import com.ceej.common.domain.repository.AuthRepository
 import com.ceej.common.expensetracker.data.remote.datasource.AuthRemoteDataSource
+import io.github.jan.supabase.gotrue.exception.AuthRestException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import com.ceej.common.domain.exception.RequestTimeoutException
 
 class AuthRepositoryImpl(
     private val authRemoteDataSource: AuthRemoteDataSource
@@ -19,15 +23,22 @@ class AuthRepositoryImpl(
         }
     }
 
-    override suspend fun logIn(
-        email: String,
-        password: String
-    ): Result<Unit> {
+    override suspend fun logIn(email: String, password: String): Result<Unit> {
         return runCatching {
-            authRemoteDataSource.logIn(
-                email = email,
-                password = password
-            )
+            authRemoteDataSource.logIn(email = email, password = password)
+        }.recoverCatching { exception ->
+            when {
+                exception is AuthRestException &&
+                        exception.message == "Invalid login credentials" -> {
+                    throw InvalidCredentialsException()
+                }
+
+                exception is HttpRequestTimeoutException -> {
+                    throw RequestTimeoutException()
+                }
+
+                else -> throw exception
+            }
         }
     }
 

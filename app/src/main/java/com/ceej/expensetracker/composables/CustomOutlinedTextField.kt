@@ -23,6 +23,7 @@ fun CustomOutlinedTextField(
     singleLine: Boolean = true,
     enabled: Boolean = true,
     isError: Boolean = false,
+    isLoading: Boolean = false,
     supportingText: (@Composable () -> Unit)? = null,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None
