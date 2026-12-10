@@ -2,33 +2,35 @@ package com.ceej.expensetracker.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
+
 
 // Set of Material typography styles to start with
+private val DefaultTypography = Typography()
+
+private val AppFontFamily = Fonts.appMainFont().fontFamily
+
+private fun TextStyle.withAppFont(): TextStyle {
+    return copy(fontFamily = AppFontFamily)
+}
+
 val Typography = Typography(
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp
-    )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    displayLarge = DefaultTypography.displayLarge.withAppFont(),
+    displayMedium = DefaultTypography.displayMedium.withAppFont(),
+    displaySmall = DefaultTypography.displaySmall.withAppFont(),
+
+    headlineLarge = DefaultTypography.headlineLarge.withAppFont(),
+    headlineMedium = DefaultTypography.headlineMedium.withAppFont(),
+    headlineSmall = DefaultTypography.headlineSmall.withAppFont(),
+
+    titleLarge = DefaultTypography.titleLarge.withAppFont(),
+    titleMedium = DefaultTypography.titleMedium.withAppFont(),
+    titleSmall = DefaultTypography.titleSmall.withAppFont(),
+
+    bodyLarge = DefaultTypography.bodyLarge.withAppFont(),
+    bodyMedium = DefaultTypography.bodyMedium.withAppFont(),
+    bodySmall = DefaultTypography.bodySmall.withAppFont(),
+
+    labelLarge = DefaultTypography.labelLarge.withAppFont(),
+    labelMedium = DefaultTypography.labelMedium.withAppFont(),
+    labelSmall = DefaultTypography.labelSmall.withAppFont()
 )

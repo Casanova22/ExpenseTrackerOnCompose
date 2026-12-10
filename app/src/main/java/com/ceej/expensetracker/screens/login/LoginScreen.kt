@@ -213,7 +213,7 @@ fun LoginScreen(
                 Text(text = "Don't have an account yet? ", style = Fonts.appMainFont())
                 Text(
                     text = "Sign Up",
-                    color = Color(0xFF48908B),
+                    color = MaterialTheme.colorScheme.primary,
                     style = Fonts.appMainFont(),
                     modifier = Modifier.clickable(
                         indication = null,

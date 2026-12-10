@@ -13,20 +13,10 @@ fun ModuleAlertDialog(
     onDismissRequest: () -> Unit,
     confirmText: String?
 ) {
-    AlertDialog(
-        title = {
-            Text(text = title)
-        },
-        text = {
-            Text(text = message)
-        },
-        confirmButton = {
-            if (confirmText != null) {
-                Button(onClick = onDismissRequest) {
-                    Text(confirmText)
-                }
-            }
-        },
+    CustomDialogCard(
+        title = title,
+        message = message,
+        confirmText = confirmText,
         onDismissRequest = onDismissRequest,
 
         )
