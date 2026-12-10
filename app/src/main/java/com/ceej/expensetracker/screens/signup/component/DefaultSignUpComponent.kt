@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.signup.component
+package com.ceej.expensetracker.screens.signup.component
 
 import com.arkivanov.decompose.ComponentContext
 

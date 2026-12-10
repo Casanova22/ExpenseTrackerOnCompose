@@ -1,6 +1,7 @@
 package com.ceej.expensetracker.root
 
 import android.os.Parcelable
+import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
@@ -9,9 +10,10 @@ import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
-import com.ceej.expensetracker.login.component.DefaultLoginComponent
-import com.ceej.expensetracker.signup.component.DefaultSignUpComponent
-import com.ceej.expensetracker.splash.component.DefaultSplashComponent
+import com.ceej.expensetracker.screens.dashboard.component.DefaultDashboardComponent
+import com.ceej.expensetracker.screens.login.component.DefaultLoginComponent
+import com.ceej.expensetracker.screens.signup.component.DefaultSignUpComponent
+import com.ceej.expensetracker.screens.splash.component.DefaultSplashComponent
 import kotlinx.parcelize.Parcelize
 
 class DefaultRootComponent(
@@ -43,7 +45,11 @@ class DefaultRootComponent(
                 DefaultLoginComponent(
                     componentContext = componentContext,
                     onLogin = {
-                        // Handle login success
+                        Log.d(
+                            "ROOT_COMPONENT",
+                            "Login callback received. Navigating to Dashboard."
+                        )
+                        navigation.replaceAll(Config.Dashboard)
                     },
                     onSignUp = {
                         navigation.push(Config.SignUp)
@@ -65,6 +71,12 @@ class DefaultRootComponent(
                     }
                 )
             )
+
+            is Config.Dashboard -> RootComponent.Child.Dashboard(
+                DefaultDashboardComponent(
+                    componentContext = componentContext
+                )
+            )
         }
 
     sealed interface Config : Parcelable {
@@ -76,5 +88,7 @@ class DefaultRootComponent(
 
         @Parcelize
         data object SignUp : Config
+        @Parcelize
+        data object Dashboard : Config
     }
 }

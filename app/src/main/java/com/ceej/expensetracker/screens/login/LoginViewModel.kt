@@ -1,5 +1,4 @@
-
-package com.ceej.expensetracker.login
+package com.ceej.expensetracker.screens.login
 
 import android.util.Log
 import android.util.Patterns

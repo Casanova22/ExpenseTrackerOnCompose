@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.login
+package com.ceej.expensetracker.screens.login
 
 class LoginReducer {
 

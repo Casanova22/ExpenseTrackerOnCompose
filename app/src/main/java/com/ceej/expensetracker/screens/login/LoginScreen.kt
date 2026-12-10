@@ -1,5 +1,6 @@
-package com.ceej.expensetracker.login
+package com.ceej.expensetracker.screens.login
 
+import android.util.Log
 import android.util.Patterns
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -56,8 +57,7 @@ import com.ceej.expensetracker.composables.ButtonStyle
 import com.ceej.expensetracker.composables.CustomButton
 import com.ceej.expensetracker.composables.CustomOutlinedTextField
 import com.ceej.expensetracker.composables.CustomPasswordTextField
-import com.ceej.expensetracker.login.component.LoginComponent
-import com.ceej.expensetracker.ui.theme.ButtonColors
+import com.ceej.expensetracker.screens.login.component.LoginComponent
 import com.ceej.expensetracker.ui.theme.Fonts
 import org.koin.androidx.compose.koinViewModel
 
@@ -77,6 +77,9 @@ fun LoginScreen(
 
     LaunchedEffect(viewModel) {
         viewModel.loginSuccess.collect {
+            Log.d("LOGIN_SCREEN",
+                "Login success event received. Triggering navigation"
+            )
             component.onLoginClicked()
         }
     }

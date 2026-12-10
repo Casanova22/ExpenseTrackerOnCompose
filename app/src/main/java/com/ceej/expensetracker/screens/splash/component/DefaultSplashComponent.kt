@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.splash.component
+package com.ceej.expensetracker.screens.splash.component
 
 import com.arkivanov.decompose.ComponentContext
 

@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.signup
+package com.ceej.expensetracker.screens.signup
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +33,7 @@ import com.ceej.expensetracker.composables.CustomButton
 import com.ceej.expensetracker.composables.CustomOutlinedTextField
 import com.ceej.expensetracker.composables.CustomPasswordTextField
 import com.ceej.expensetracker.composables.SignUpDialog
-import com.ceej.expensetracker.signup.component.SignUpComponent
+import com.ceej.expensetracker.screens.signup.component.SignUpComponent
 import com.ceej.jc.expensetracker.signup.SignUpViewModel
 
 @Composable

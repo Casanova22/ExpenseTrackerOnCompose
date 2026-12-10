@@ -7,10 +7,10 @@ import com.ceej.common.domain.usecase.auth.SignUpUseCase
 import com.ceej.common.use_case.ValidateEmail
 import com.ceej.common.use_case.ValidatePassword
 import com.ceej.common.use_case.ValidateUsername
-import com.ceej.expensetracker.signup.SignUpEvent
-import com.ceej.expensetracker.signup.SignUpReducer
-import com.ceej.expensetracker.signup.SignUpResults
-import com.ceej.expensetracker.signup.SignUpState
+import com.ceej.expensetracker.screens.signup.SignUpEvent
+import com.ceej.expensetracker.screens.signup.SignUpReducer
+import com.ceej.expensetracker.screens.signup.SignUpResults
+import com.ceej.expensetracker.screens.signup.SignUpState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
