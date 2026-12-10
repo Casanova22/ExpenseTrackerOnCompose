@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.login.component
+package com.ceej.expensetracker.screens.login.component
 
 interface LoginComponent {
     fun onLoginClicked()

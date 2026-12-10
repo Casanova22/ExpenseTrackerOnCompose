@@ -1,5 +1,6 @@
-package com.ceej.expensetracker.login.component
+package com.ceej.expensetracker.screens.login.component
 
+import android.util.Log
 import com.arkivanov.decompose.ComponentContext
 
 class DefaultLoginComponent(
@@ -9,6 +10,10 @@ class DefaultLoginComponent(
 ) : LoginComponent, ComponentContext by componentContext {
 
     override fun onLoginClicked() {
+        Log.d(
+            "LOGIN_COMPONENT",
+            "onLoginClicked received. Forwarding to RootComponent."
+        )
         onLogin()
     }
 

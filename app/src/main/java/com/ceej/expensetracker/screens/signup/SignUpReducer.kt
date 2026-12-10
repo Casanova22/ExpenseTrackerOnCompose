@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.signup
+package com.ceej.expensetracker.screens.signup
 
 import com.ceej.common.validation.PasswordValidationState
 import com.ceej.common.validation.UsernameValidationState

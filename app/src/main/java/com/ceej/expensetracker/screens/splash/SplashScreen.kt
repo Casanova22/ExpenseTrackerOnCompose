@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.splash
+package com.ceej.expensetracker.screens.splash
 
 import android.app.Activity
 import android.view.WindowManager
@@ -30,7 +30,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.ceej.expensetracker.R
-import com.ceej.expensetracker.splash.component.SplashComponent
+import com.ceej.expensetracker.screens.splash.component.SplashComponent
 import kotlinx.coroutines.delay
 
 

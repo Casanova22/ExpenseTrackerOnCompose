@@ -17,19 +17,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.Dp
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.Children
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.stackAnimation
 import com.ceej.common.network.ConnectivityObserver
 import com.ceej.expensetracker.composables.NetworkAlertDialog
-import com.ceej.expensetracker.login.LoginScreen
+import com.ceej.expensetracker.screens.login.LoginScreen
 import com.ceej.expensetracker.root.RootComponent
-import com.ceej.expensetracker.signup.SignUpScreen
-import com.ceej.expensetracker.splash.splashScreen
+import com.ceej.expensetracker.screens.signup.SignUpScreen
+import com.ceej.expensetracker.screens.splash.splashScreen
 import com.ceej.expensetracker.ui.theme.DarkStatusBar
 import com.ceej.expensetracker.ui.theme.LightStatusBar
 import com.ceej.expensetracker.utils.NetworkConnectivityObserver
+import com.ceej.expensetracker.screens.dashboard.DashboardScreen
 
 @Composable
 fun RootContent(component: RootComponent) {
@@ -59,6 +59,7 @@ fun RootContent(component: RootComponent) {
         stack = component.stack,
         animation = stackAnimation(slide())
     ) {
+
         when (val child = it.instance) {
             is RootComponent.Child.Splash -> {
                 splashScreen(
@@ -86,6 +87,12 @@ fun RootContent(component: RootComponent) {
                         modifier = Modifier.align(Alignment.TopCenter)
                     )
                 }
+            }
+
+            is RootComponent.Child.Dashboard -> {
+                DashboardScreen(
+                    component = child.component
+                )
             }
         }
     }
