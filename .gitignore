@@ -26,3 +26,6 @@ build/
 # Miscellaneous
 captures/
 .DS_Store
+
+# Operating system
+Thumbs.db
