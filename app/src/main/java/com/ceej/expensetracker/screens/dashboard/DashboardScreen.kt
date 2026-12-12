@@ -1,7 +1,19 @@
+
 package com.ceej.expensetracker.screens.dashboard
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,21 +32,30 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.os.trace
 import com.ceej.expensetracker.composables.AvailableBalanceCard
+import com.ceej.expensetracker.composables.DashboardBackground
+import com.ceej.expensetracker.composables.TransactionsCard
 import com.ceej.expensetracker.dashboard.component.DashboardBottomNavigation
+import com.ceej.expensetracker.screens.budget.BudgetScreen
+import com.ceej.expensetracker.screens.budget.component.BudgetComponent
 import com.ceej.expensetracker.screens.dashboard.component.DashboardComponent
+import com.ceej.expensetracker.screens.reports.ReportsScreen
+import com.ceej.expensetracker.screens.reports.component.ReportsComponent
+import com.ceej.expensetracker.screens.transactions.TransactionsScreen
+import com.ceej.expensetracker.screens.transactions.component.TransactionsComponent
 import com.ceej.expensetracker.ui.theme.ExpenseTrackerTheme
 import com.ceej.expensetracker.ui.theme.Fonts
 import org.koin.compose.viewmodel.koinViewModel
-import androidx.compose.runtime.remember
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import com.ceej.expensetracker.composables.DashboardBackground
-import com.ceej.expensetracker.composables.TransactionsCard
+
+private const val SCREEN_TRANSITION_DURATION = 350
 
 @Composable
 fun DashboardScreen(
@@ -44,6 +65,9 @@ fun DashboardScreen(
     val state by viewModel.state.collectAsState()
 
     DashboardScreenContent(
+        budgetComponent = component.budgetComponent,
+        reportsComponent =  component.reportsComponent,
+        transactionsComponent = component.transactionsComponent,
         selectedDestination = state.selectedDestination,
         onMenuClick = {
             viewModel.onEvent(DashboardEvent.LeftDrawerToggled)
@@ -62,15 +86,19 @@ fun DashboardScreen(
     )
 }
 
-
 @Composable
 private fun DashboardScreenContent(
+    budgetComponent: BudgetComponent,
+    reportsComponent: ReportsComponent,
+    transactionsComponent: TransactionsComponent,
     selectedDestination: DashboardDestination,
     onMenuClick: () -> Unit,
     onProfileClick: () -> Unit,
     onDestinationSelected: (DashboardDestination) -> Unit,
     onAddClick: () -> Unit
 ) {
+    val saveableStateHolder = rememberSaveableStateHolder()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -84,67 +112,68 @@ private fun DashboardScreenContent(
             contentAlignment = Alignment.Center
         ) {
             DashboardBackground {
-                when (selectedDestination) {
-                    DashboardDestination.HOME -> {
-                        Column(
-                            modifier = Modifier.fillMaxSize()
+                AnimatedContent(
+                    targetState = selectedDestination,
+                    modifier = Modifier.fillMaxSize(),
+                    transitionSpec = {
+                        if (
+                            initialState == DashboardDestination.ADD ||
+                            targetState == DashboardDestination.ADD
                         ) {
-                            DashboardHeader(
-                                onMenuClick = onMenuClick,
-                                onProfileClick = onProfileClick
-                            )
+                            EnterTransition.None togetherWith ExitTransition.None
+                        } else {
+                            val movingForward =
+                                targetState.navigationOrder() >
+                                        initialState.navigationOrder()
 
-                            DashboardGreeting()
+                            val enterDirection = if (movingForward) {
+                                1
+                            } else {
+                                -1
+                            }
 
-                            AvailableBalanceCard(
-                                modifier = Modifier.padding(
-                                    horizontal = 20.dp,
-                                    vertical = 16.dp
+                            val exitDirection = -enterDirection
+
+                            slideInHorizontally(
+                                animationSpec = tween(
+                                    durationMillis = SCREEN_TRANSITION_DURATION,
+                                    easing = FastOutSlowInEasing
+                                ),
+                                initialOffsetX = { fullWidth ->
+                                    fullWidth * enterDirection
+                                }
+                            ) + fadeIn(
+                                animationSpec = tween(
+                                    durationMillis = SCREEN_TRANSITION_DURATION,
+                                    easing = FastOutSlowInEasing
+                                )
+                            ) togetherWith slideOutHorizontally(
+                                animationSpec = tween(
+                                    durationMillis = SCREEN_TRANSITION_DURATION,
+                                    easing = FastOutSlowInEasing
+                                ),
+                                targetOffsetX = { fullWidth ->
+                                    fullWidth * exitDirection
+                                }
+                            ) + fadeOut(
+                                animationSpec = tween(
+                                    durationMillis = SCREEN_TRANSITION_DURATION,
+                                    easing = FastOutSlowInEasing
                                 )
                             )
-
-                            TransactionsCard(
-                                modifier = Modifier.padding(horizontal = 20.dp)
-                            )
-
-                            Spacer(modifier = Modifier.weight(1f))
                         }
-                    }
-
-                    DashboardDestination.TRANSACTIONS -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("This is the Transactions Screen")
-                        }
-                    }
-
-                    DashboardDestination.ADD -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("This is the Add Expense or Income Screen")
-                        }
-                    }
-
-                    DashboardDestination.REPORTS -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("This is the Reports Screen")
-                        }
-                    }
-
-                    DashboardDestination.BUDGET -> {
-                        Box(
-                            modifier = Modifier.fillMaxSize(),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("This is the Budget Screen")
-                        }
+                    },
+                    label = "DashboardScreenTransition"
+                ) { destination ->
+                    saveableStateHolder.SaveableStateProvider(destination) {
+                        DashboardDestinationContent(
+                            budgetComponent = budgetComponent,
+                            reportsComponent = reportsComponent,
+                            transactionsComponent = transactionsComponent,
+                            destination = destination,
+                            onMenuClick = onMenuClick,
+                            onProfileClick = onProfileClick
+                        )
                     }
                 }
             }
@@ -158,7 +187,80 @@ private fun DashboardScreenContent(
     }
 }
 
+@Composable
+private fun DashboardDestinationContent(
+    budgetComponent : BudgetComponent,
+    reportsComponent: ReportsComponent,
+    transactionsComponent: TransactionsComponent,
+    destination: DashboardDestination,
+    onMenuClick: () -> Unit,
+    onProfileClick: () -> Unit
+) {
+    when (destination) {
+        DashboardDestination.HOME -> {
+            Column(
+                modifier = Modifier.fillMaxSize()
+            ) {
+                DashboardHeader(
+                    onMenuClick = onMenuClick,
+                    onProfileClick = onProfileClick
+                )
 
+                DashboardGreeting()
+
+                AvailableBalanceCard(
+                    modifier = Modifier.padding(
+                        horizontal = 20.dp,
+                        vertical = 16.dp
+                    )
+                )
+
+                TransactionsCard(
+                    modifier = Modifier.padding(horizontal = 20.dp)
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
+            }
+        }
+
+        DashboardDestination.TRANSACTIONS -> {
+            TransactionsScreen(
+                component = transactionsComponent
+            )
+        }
+
+        DashboardDestination.ADD -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("This is the Add Expense or Income Screen")
+            }
+        }
+
+        DashboardDestination.REPORTS -> {
+            ReportsScreen(
+                component = reportsComponent
+            )
+        }
+
+        DashboardDestination.BUDGET -> {
+            BudgetScreen(
+                component = budgetComponent
+            )
+        }
+    }
+}
+
+private fun DashboardDestination.navigationOrder(): Int {
+    return when (this) {
+        DashboardDestination.HOME -> 0
+        DashboardDestination.TRANSACTIONS -> 1
+        DashboardDestination.REPORTS -> 2
+        DashboardDestination.BUDGET -> 3
+        DashboardDestination.ADD -> -1
+    }
+}
 
 @Composable
 private fun DashboardHeader(
@@ -225,7 +327,6 @@ private fun DashboardHeader(
         Box(
             modifier = Modifier.fillMaxSize()
         ) {
-
             IconButton(
                 onClick = onMenuClick,
                 interactionSource = remember { MutableInteractionSource() },
@@ -240,14 +341,12 @@ private fun DashboardHeader(
                 )
             }
 
-
             Text(
                 text = "Expense Tracker",
                 modifier = Modifier.align(Alignment.Center),
                 style = Fonts.appMainFont(),
                 color = headerTextColor
             )
-
 
             IconButton(
                 onClick = onProfileClick,
@@ -265,6 +364,7 @@ private fun DashboardHeader(
         }
     }
 }
+
 @Composable
 private fun DashboardGreeting() {
     Column(
@@ -301,6 +401,9 @@ private fun DashboardGreeting() {
 private fun DashboardScreenLightPreview() {
     ExpenseTrackerTheme {
         DashboardScreenContent(
+            budgetComponent = object : BudgetComponent {},
+            reportsComponent = object : ReportsComponent {},
+            transactionsComponent = object : TransactionsComponent {},
             selectedDestination = DashboardDestination.HOME,
             onMenuClick = {},
             onProfileClick = {},
