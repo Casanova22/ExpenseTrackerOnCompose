@@ -31,7 +31,7 @@ import com.ceej.expensetracker.screens.splash.splashScreen
 import com.ceej.expensetracker.ui.theme.DarkStatusBar
 import com.ceej.expensetracker.ui.theme.LightStatusBar
 import com.ceej.expensetracker.utils.NetworkConnectivityObserver
-import com.ceej.expensetracker.screens.dashboard.DashboardScreen
+import com.ceej.expensetracker.screens.bottom.dashboard.DashboardScreen
 
 @Composable
 fun RootContent(component: RootComponent) {

@@ -56,7 +56,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ceej.expensetracker.screens.dashboard.DashboardDestination
+import com.ceej.expensetracker.screens.bottom.dashboard.DashboardDestination
 import com.ceej.expensetracker.ui.theme.Fonts
 
 private const val ANIMATION_DURATION = 350

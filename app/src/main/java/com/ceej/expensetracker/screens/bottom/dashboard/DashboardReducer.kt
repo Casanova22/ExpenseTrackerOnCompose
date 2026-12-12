@@ -1,5 +1,4 @@
-
-package com.ceej.expensetracker.screens.dashboard
+package com.ceej.expensetracker.screens.bottom.dashboard
 
 import androidx.compose.runtime.Immutable
 

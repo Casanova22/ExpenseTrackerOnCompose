@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.screens.transactions
+package com.ceej.expensetracker.screens.bottom.transactions
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

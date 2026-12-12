@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.screens.reports.component
+package com.ceej.expensetracker.screens.bottom.reports.component
 
 import com.arkivanov.decompose.ComponentContext
 
