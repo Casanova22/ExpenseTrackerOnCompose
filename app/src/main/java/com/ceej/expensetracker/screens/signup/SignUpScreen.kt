@@ -18,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -35,7 +34,6 @@ import com.ceej.expensetracker.composables.CustomOutlinedTextField
 import com.ceej.expensetracker.composables.CustomPasswordTextField
 import com.ceej.expensetracker.composables.SignUpDialog
 import com.ceej.expensetracker.screens.signup.component.SignUpComponent
-import com.ceej.jc.expensetracker.signup.SignUpViewModel
 
 @Composable
 fun SignUpScreen(

@@ -18,7 +18,6 @@ import kotlinx.coroutines.launch
 
 class LoginViewModel(
     private val logInUseCase: LogInUseCase,
-    private val reducer: LoginReducer = LoginReducer()
 ) : ViewModel() {
     companion object {
         private const val TAG = "LOGIN_VIEWMODEL"
@@ -35,8 +34,8 @@ class LoginViewModel(
     fun onEvent(event: LoginEvent) {
         Log.d(TAG, "Event received: ${event::class.simpleName}")
 
-        _state.update {
-            reducer.reduce(it, event)
+        _state.update { currentState ->
+            LoginReducer.reduce(currentState, event).first
         }
     }
 

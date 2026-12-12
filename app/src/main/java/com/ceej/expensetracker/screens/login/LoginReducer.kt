@@ -1,12 +1,50 @@
 package com.ceej.expensetracker.screens.login
+data class LoginState(
+    val email: String = "",
+    val password: String = "",
+    val emailError: String? = null,
+    val passwordError: String? = null,
+    val isLoading: Boolean = false,
+    val loginError: String? = null
+)
 
-class LoginReducer {
+sealed class LoginEvent {
+
+    data class EmailChanged(
+        val email: String
+    ) : LoginEvent()
+
+    data class PasswordChanged(
+        val password: String
+    ) : LoginEvent()
+
+    data class EmailErrorChanged(
+        val error: String?
+    ) : LoginEvent()
+
+    data class PasswordErrorChanged(
+        val error: String?
+    ) : LoginEvent()
+
+    data class LoadingChanged(
+        val isLoading: Boolean
+    ) : LoginEvent()
+
+    data class ErrorOccurred(
+        val error: String?
+    ) : LoginEvent()
+}
+
+sealed interface LoginEffect
+
+object LoginReducer {
 
     fun reduce(
         state: LoginState,
         event: LoginEvent
-    ): LoginState {
-        return when (event) {
+    ): Pair<LoginState, LoginEffect?> {
+
+        val newState = when (event) {
 
             is LoginEvent.EmailChanged -> state.copy(
                 email = event.email,
@@ -36,32 +74,7 @@ class LoginReducer {
                 loginError = event.error
             )
         }
+
+        return newState to null
     }
-}
-
-sealed class LoginEvent {
-
-    data class EmailChanged(
-        val email: String
-    ) : LoginEvent()
-
-    data class PasswordChanged(
-        val password: String
-    ) : LoginEvent()
-
-    data class EmailErrorChanged(
-        val error: String?
-    ) : LoginEvent()
-
-    data class PasswordErrorChanged(
-        val error: String?
-    ) : LoginEvent()
-
-    data class LoadingChanged(
-        val isLoading: Boolean
-    ) : LoginEvent()
-
-    data class ErrorOccurred(
-        val error: String?
-    ) : LoginEvent()
 }
