@@ -1,5 +1,4 @@
-
-package com.ceej.expensetracker.screens.dashboard
+package com.ceej.expensetracker.screens.bottom.dashboard
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -44,13 +43,13 @@ import com.ceej.expensetracker.composables.AvailableBalanceCard
 import com.ceej.expensetracker.composables.DashboardBackground
 import com.ceej.expensetracker.composables.TransactionsCard
 import com.ceej.expensetracker.dashboard.component.DashboardBottomNavigation
-import com.ceej.expensetracker.screens.budget.BudgetScreen
-import com.ceej.expensetracker.screens.budget.component.BudgetComponent
-import com.ceej.expensetracker.screens.dashboard.component.DashboardComponent
-import com.ceej.expensetracker.screens.reports.ReportsScreen
-import com.ceej.expensetracker.screens.reports.component.ReportsComponent
-import com.ceej.expensetracker.screens.transactions.TransactionsScreen
-import com.ceej.expensetracker.screens.transactions.component.TransactionsComponent
+import com.ceej.expensetracker.screens.bottom.budget.BudgetScreen
+import com.ceej.expensetracker.screens.bottom.budget.component.BudgetComponent
+import com.ceej.expensetracker.screens.bottom.dashboard.component.DashboardComponent
+import com.ceej.expensetracker.screens.bottom.reports.ReportsScreen
+import com.ceej.expensetracker.screens.bottom.reports.component.ReportsComponent
+import com.ceej.expensetracker.screens.bottom.transactions.TransactionsScreen
+import com.ceej.expensetracker.screens.bottom.transactions.component.TransactionsComponent
 import com.ceej.expensetracker.ui.theme.ExpenseTrackerTheme
 import com.ceej.expensetracker.ui.theme.Fonts
 import org.koin.compose.viewmodel.koinViewModel

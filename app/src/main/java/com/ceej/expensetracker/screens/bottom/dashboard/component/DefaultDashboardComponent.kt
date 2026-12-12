@@ -1,13 +1,13 @@
-package com.ceej.expensetracker.screens.dashboard.component
+package com.ceej.expensetracker.screens.bottom.dashboard.component
 
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.childContext
-import com.ceej.expensetracker.screens.budget.component.BudgetComponent
-import com.ceej.expensetracker.screens.budget.component.DefaultBudgetComponent
-import com.ceej.expensetracker.screens.reports.component.DefaultReportsComponent
-import com.ceej.expensetracker.screens.reports.component.ReportsComponent
-import com.ceej.expensetracker.screens.transactions.component.DefaultTransactionsComponent
-import com.ceej.expensetracker.screens.transactions.component.TransactionsComponent
+import com.ceej.expensetracker.screens.bottom.budget.component.BudgetComponent
+import com.ceej.expensetracker.screens.bottom.budget.component.DefaultBudgetComponent
+import com.ceej.expensetracker.screens.bottom.reports.component.DefaultReportsComponent
+import com.ceej.expensetracker.screens.bottom.reports.component.ReportsComponent
+import com.ceej.expensetracker.screens.bottom.transactions.component.DefaultTransactionsComponent
+import com.ceej.expensetracker.screens.bottom.transactions.component.TransactionsComponent
 
 class DefaultDashboardComponent(
     componentContext: ComponentContext

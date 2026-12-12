@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.screens.transactions
+package com.ceej.expensetracker.screens.bottom.transactions
 
 data object TransactionState
 

@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.screens.budget
+package com.ceej.expensetracker.screens.bottom.budget
 
 data object BudgetState
 

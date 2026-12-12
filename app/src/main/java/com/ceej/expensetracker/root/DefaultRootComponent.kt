@@ -10,7 +10,7 @@ import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.push
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
-import com.ceej.expensetracker.screens.dashboard.component.DefaultDashboardComponent
+import com.ceej.expensetracker.screens.bottom.dashboard.component.DefaultDashboardComponent
 import com.ceej.expensetracker.screens.login.component.DefaultLoginComponent
 import com.ceej.expensetracker.screens.signup.component.DefaultSignUpComponent
 import com.ceej.expensetracker.screens.splash.component.DefaultSplashComponent

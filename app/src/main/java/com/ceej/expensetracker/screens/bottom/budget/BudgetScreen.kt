@@ -1,4 +1,4 @@
-package com.ceej.expensetracker.screens.budget
+package com.ceej.expensetracker.screens.bottom.budget
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,8 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.ceej.expensetracker.screens.budget.component.BudgetComponent
-import org.jetbrains.annotations.TestOnly
+import com.ceej.expensetracker.screens.bottom.budget.component.BudgetComponent
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
