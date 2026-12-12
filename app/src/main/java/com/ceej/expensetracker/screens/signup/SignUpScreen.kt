@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
 import org.koin.androidx.compose.koinViewModel
 import com.ceej.expensetracker.R
 import com.ceej.expensetracker.composables.AuthBackground
@@ -32,7 +33,9 @@ import com.ceej.expensetracker.composables.ConditionContainer
 import com.ceej.expensetracker.composables.CustomButton
 import com.ceej.expensetracker.composables.CustomOutlinedTextField
 import com.ceej.expensetracker.composables.CustomPasswordTextField
+import com.ceej.expensetracker.composables.DialogStatus
 import com.ceej.expensetracker.composables.SignUpDialog
+import com.ceej.expensetracker.screens.signup.SignUpEvent.*
 import com.ceej.expensetracker.screens.signup.component.SignUpComponent
 
 @Composable
@@ -157,6 +160,11 @@ fun SignUpScreen(
                         viewModel.signUp()
                     } else {
                         shakeTrigger++
+                        viewModel.onEvent(
+                            SignUpEvent.SignUpResultUpdated(
+                                SignUpResults.EMPTY_FIELDS
+                            )
+                        )
                     }
                 },
                 modifier = Modifier
@@ -181,24 +189,7 @@ fun SignUpScreen(
                 textAlign = TextAlign.Center
             )
         }
-
-       /* if (state.isLoading) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.60f)),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .size(40.dp),
-                    strokeWidth = 3.dp
-
-
-                )
-            }
-        }*/
-
+        
         state.signUpResults?.let { errorType ->
             val (title, message, confirmText) = when (errorType) {
                 SignUpResults.SIGN_UP_SUCCESS -> Triple(
@@ -210,12 +201,24 @@ fun SignUpScreen(
                 SignUpResults.EMAIL_ALREADY_REGISTERED -> Triple(
                     "Account already exists",
                     "This email is already registered. Please log in using your existing account.",
-                    "Back to login"
+                    "Close"
                 )
 
                 SignUpResults.GENERAL_ERROR -> Triple(
                     "Registration failed.",
                     "We couldn't complete your registration. Please try again.",
+                    "Close"
+                )
+
+                SignUpResults.EMPTY_FIELDS -> Triple(
+                    "Complete all fields",
+                    "Please complete all required fields before signing up",
+                    "Close"
+                )
+
+                SignUpResults.CONNECTION_TIMEOUT -> Triple(
+                    "Connection Timeout",
+                    "Your connection is unstable or too slow, Please try again",
                     "Close"
                 )
             }
@@ -228,25 +231,43 @@ fun SignUpScreen(
                     when(errorType) {
                         SignUpResults.SIGN_UP_SUCCESS -> {
                             viewModel.onEvent(
-                                SignUpEvent.SignUpResultUpdated(null)
+                                SignUpResultUpdated(null)
                             )
                             component.onBackClicked()
                         }
 
                         SignUpResults.EMAIL_ALREADY_REGISTERED -> {
                             viewModel.onEvent(
-                                SignUpEvent.SignUpResultUpdated(null)
+                                SignUpResultUpdated(null)
                             )
                             component.onBackClicked()
                         }
 
                         SignUpResults.GENERAL_ERROR -> {
                             viewModel.onEvent(
-                                SignUpEvent.SignUpResultUpdated(null)
+                                SignUpResultUpdated(null)
                             )
-                            component.onCloseDialog()
+                        }
+
+                        SignUpResults.EMPTY_FIELDS -> {
+                            viewModel.onEvent(
+                                SignUpResultUpdated(null)
+                            )
+                        }
+
+                        SignUpResults.CONNECTION_TIMEOUT -> {
+                            viewModel.onEvent(
+                                SignUpResultUpdated(null)
+                            )
                         }
                     }
+                },
+                status = when (errorType) {
+                    SignUpResults.SIGN_UP_SUCCESS -> DialogStatus.SUCCESS
+                    SignUpResults.EMAIL_ALREADY_REGISTERED -> DialogStatus.WARNING
+                    SignUpResults.GENERAL_ERROR -> DialogStatus.ERROR
+                    SignUpResults.EMPTY_FIELDS -> DialogStatus.WARNING
+                    SignUpResults.CONNECTION_TIMEOUT -> DialogStatus.WARNING
                 }
             )
         }

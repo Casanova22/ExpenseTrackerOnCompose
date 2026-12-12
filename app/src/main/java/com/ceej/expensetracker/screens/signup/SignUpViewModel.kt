@@ -3,6 +3,8 @@ package com.ceej.expensetracker.screens.signup
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ceej.common.domain.exception.EmailAlreadyRegisteredException
+import com.ceej.common.domain.exception.RequestTimeoutException
 import com.ceej.common.domain.usecase.auth.SignUpUseCase
 import com.ceej.common.use_case.ValidateEmail
 import com.ceej.common.use_case.ValidatePassword
@@ -58,12 +60,14 @@ class SignUpViewModel(
                         exception
                     )
 
-                    val errorType = if (
-                        exception.message?.contains("already registered", ignoreCase = true) == true
-                    ) {
-                        SignUpResults.EMAIL_ALREADY_REGISTERED
-                    } else {
-                        SignUpResults.GENERAL_ERROR
+                    val errorType = when (exception) {
+                        is EmailAlreadyRegisteredException ->
+                            SignUpResults.EMAIL_ALREADY_REGISTERED
+
+                        is RequestTimeoutException ->
+                            SignUpResults.CONNECTION_TIMEOUT
+
+                        else -> SignUpResults.GENERAL_ERROR
                     }
 
                     onEvent(SignUpEvent.SignUpResultUpdated(errorType))

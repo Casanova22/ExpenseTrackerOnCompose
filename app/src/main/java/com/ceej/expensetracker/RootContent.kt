@@ -23,6 +23,7 @@ import com.arkivanov.decompose.extensions.compose.jetpack.stack.Children
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.stackAnimation
 import com.ceej.common.network.ConnectivityObserver
+import com.ceej.expensetracker.composables.DialogStatus
 import com.ceej.expensetracker.composables.NetworkAlertDialog
 import com.ceej.expensetracker.screens.login.LoginScreen
 import com.ceej.expensetracker.root.RootComponent
@@ -56,7 +57,9 @@ fun RootContent(component: RootComponent) {
         NetworkAlertDialog(
             title = "Network Error",
             message = "No network detected. Please check your network connection",
-            onDismissRequest = {}
+            onDismissRequest = {},
+            confirmText = null,
+            status = DialogStatus.WARNING
         )
     }
 
