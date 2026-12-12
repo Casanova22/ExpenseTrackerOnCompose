@@ -18,7 +18,9 @@ data class SignUpState(
 enum class SignUpResults {
     SIGN_UP_SUCCESS,
     EMAIL_ALREADY_REGISTERED,
-    GENERAL_ERROR
+    GENERAL_ERROR,
+    EMPTY_FIELDS,
+    CONNECTION_TIMEOUT
 }
 
 sealed class SignUpEvent {

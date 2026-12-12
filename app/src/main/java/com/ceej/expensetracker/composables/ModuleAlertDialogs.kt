@@ -11,14 +11,15 @@ fun ModuleAlertDialog(
     title: String,
     message: String,
     onDismissRequest: () -> Unit,
-    confirmText: String?
+    confirmText: String?,
+    status: DialogStatus? = null
 ) {
     CustomDialogCard(
         title = title,
         message = message,
         confirmText = confirmText,
         onDismissRequest = onDismissRequest,
-
+        status = status
         )
 }
 
@@ -28,13 +29,15 @@ fun InvalidCredentialsAlertDialog(
     title: String,
     message: String,
     confirmText: String,
-    onDismissRequest: () -> Unit
+    onDismissRequest: () -> Unit,
+    status: DialogStatus
 ) {
     ModuleAlertDialog(
         title = title,
         message = message,
         confirmText = confirmText,
-        onDismissRequest = onDismissRequest
+        onDismissRequest = onDismissRequest,
+        status = status
     )
 }
 
@@ -43,7 +46,8 @@ fun InputEmailAndPasswordDialog(
     title: String,
     message: String,
     confirmText: String,
-    onDismissRequest: () -> Unit) {
+    onDismissRequest: () -> Unit
+) {
         ModuleAlertDialog(
             title = title,
             message = message,
@@ -57,11 +61,15 @@ fun InputEmailAndPasswordDialog(
 fun NetworkAlertDialog(
     title: String,
     message: String,
-    onDismissRequest: () -> Unit) {
+    onDismissRequest: () -> Unit,
+    confirmText: String? = null,
+    status: DialogStatus
+) {
     ModuleAlertDialog(
         title = title,
         message= message,
-        confirmText = null,
+        confirmText = confirmText,
+        status = status,
         onDismissRequest = onDismissRequest
     )
 }
@@ -72,12 +80,15 @@ fun SignUpDialog(
     title: String,
     message: String,
     confirmText: String,
-    onDismissRequest: () -> Unit
+    onDismissRequest: () -> Unit,
+    status: DialogStatus
 ) {
     ModuleAlertDialog(
         title = title,
         message = message,
         confirmText = confirmText,
-        onDismissRequest = onDismissRequest
+        onDismissRequest = onDismissRequest,
+        status = status
+
     )
 }

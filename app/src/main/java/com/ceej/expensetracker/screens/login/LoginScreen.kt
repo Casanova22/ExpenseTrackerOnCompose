@@ -40,6 +40,7 @@ import com.ceej.expensetracker.composables.ButtonStyle
 import com.ceej.expensetracker.composables.CustomButton
 import com.ceej.expensetracker.composables.CustomOutlinedTextField
 import com.ceej.expensetracker.composables.CustomPasswordTextField
+import com.ceej.expensetracker.composables.DialogStatus
 import com.ceej.expensetracker.composables.InputEmailAndPasswordDialog
 import com.ceej.expensetracker.composables.InvalidCredentialsAlertDialog
 import com.ceej.expensetracker.composables.NetworkAlertDialog
@@ -163,7 +164,8 @@ fun LoginScreen(
                     confirmText = "OK",
                     onDismissRequest = {
                         viewModel.onEvent(LoginEvent.ErrorOccurred(null))
-                    }
+                    },
+                    status = DialogStatus.ERROR
                 )
             }
 
@@ -173,7 +175,9 @@ fun LoginScreen(
                     message = "Your internet connection is unstable or too slow. Please check your connection and try again.",
                     onDismissRequest = {
                         viewModel.onEvent(LoginEvent.ErrorOccurred(null))
-                    }
+                    },
+                    confirmText = "Close",
+                    status = DialogStatus.WARNING
                 )
             }
 

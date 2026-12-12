@@ -1,5 +1,6 @@
 package com.ceej.common.expensetracker.data.repository
 
+import com.ceej.common.domain.exception.EmailAlreadyRegisteredException
 import com.ceej.common.domain.exception.InvalidCredentialsException
 import com.ceej.common.domain.repository.AuthRepository
 import com.ceej.common.expensetracker.data.remote.datasource.AuthRemoteDataSource
@@ -20,6 +21,18 @@ class AuthRepositoryImpl(
                 email = email,
                 password = password
             )
+        }.recoverCatching { exception ->
+            when {
+                exception is AuthRestException &&
+                        exception.message == "User already registered" -> {
+                    throw EmailAlreadyRegisteredException()
+                }
+                exception is HttpRequestTimeoutException -> {
+                    throw RequestTimeoutException()
+                }
+
+                else -> throw exception
+            }
         }
     }
 
