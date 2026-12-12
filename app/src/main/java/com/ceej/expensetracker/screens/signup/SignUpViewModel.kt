@@ -1,4 +1,4 @@
-package com.ceej.jc.expensetracker.signup
+package com.ceej.expensetracker.screens.signup
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -7,10 +7,6 @@ import com.ceej.common.domain.usecase.auth.SignUpUseCase
 import com.ceej.common.use_case.ValidateEmail
 import com.ceej.common.use_case.ValidatePassword
 import com.ceej.common.use_case.ValidateUsername
-import com.ceej.expensetracker.screens.signup.SignUpEvent
-import com.ceej.expensetracker.screens.signup.SignUpReducer
-import com.ceej.expensetracker.screens.signup.SignUpResults
-import com.ceej.expensetracker.screens.signup.SignUpState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +18,6 @@ class SignUpViewModel(
     private val validateUsername: ValidateUsername = ValidateUsername(),
     private val validatePassword: ValidatePassword = ValidatePassword(),
     private val validateEmail: ValidateEmail = ValidateEmail(),
-    private val reducer: SignUpReducer = SignUpReducer()
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(SignUpState())
@@ -79,7 +74,9 @@ class SignUpViewModel(
         }
     }
     fun onEvent(event: SignUpEvent) {
-        _state.update { reducer.reduce(it, event) }
+        _state.update { currentState ->
+            SignUpReducer.reduce(currentState, event).first
+        }
 
         when (event) {
             is SignUpEvent.UsernameChanged -> {
