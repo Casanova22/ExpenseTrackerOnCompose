@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Expense Tracker</string>
+    <string name="app_name">Veyra</string>
 
     <string name="fp_login">Forgot your Password?</string>
     <string name="acc_exists">Already have an account?</string>
@@ -10,7 +10,7 @@
 
     <string name="don_t_have_an_account_yet">Don\'t have an account yet?</string>
     <string name="sign_up">Sign Up</string>
-    <string name="loginPage_text">Welcome to Expense Tracker</string>
+    <string name="loginPage_text">Welcome to Veyra</string>
 
     <string name="signupPage_text">Create Account</string>
     <string name="background">background</string>
