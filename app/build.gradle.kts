@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.ceej.expensetracker"
+    namespace = "com.ceej.veyra"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ceej.expensetracker"
+        applicationId = "com.ceej.veyra"
         minSdk = 24
         targetSdk = 34
         versionCode = 8
