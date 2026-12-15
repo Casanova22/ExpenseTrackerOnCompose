@@ -2,6 +2,8 @@
 package com.ceej.veyra
 
 import android.util.Log
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -18,10 +20,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.arkivanov.decompose.FaultyDecomposeApi
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.Children
+import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.Direction
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.stackAnimation
+import com.arkivanov.decompose.extensions.compose.jetpack.stack.animation.stackAnimator
 import com.ceej.common.network.ConnectivityObserver
 import com.ceej.veyra.composables.DialogStatus
 import com.ceej.veyra.composables.NetworkAlertDialog
@@ -33,9 +42,88 @@ import com.ceej.veyra.ui.theme.DarkStatusBar
 import com.ceej.veyra.ui.theme.LightStatusBar
 import com.ceej.veyra.utils.NetworkConnectivityObserver
 import com.ceej.veyra.screens.bottom.dashboard.DashboardScreen
+import kotlin.math.PI
+import kotlin.math.sin
 
 @Composable
+@OptIn(FaultyDecomposeApi::class)
 fun RootContent(component: RootComponent) {
+
+    val waveAnimator = stackAnimator(
+        animationSpec = tween(
+            durationMillis = 1600,
+            easing = FastOutSlowInEasing
+        )
+    ) { factor, direction, content ->
+
+        if (direction == Direction.ENTER_FRONT) {
+            val progress = (1f - factor).coerceIn(0f, 1f)
+
+            content(
+                Modifier.drawWithContent {
+                    val headerHeight = 210.dp.toPx()
+                    val waveAmplitude = 18.dp.toPx()
+
+                    val revealPath = Path()
+
+                    val sampleCount = 120
+
+                    for (i in 0..sampleCount) {
+                        val t = i.toFloat() / sampleCount
+                        val oneMinusT = 1f - t
+
+                        // Exact reversed AuthHeader Bézier curve.
+                        val targetX =
+                            3f * oneMinusT * t * t * size.width * 0.30f +
+                                    3f * oneMinusT * t * t * size.width * 0.78f +
+                                    t * t * t * size.width
+
+                        val targetY =
+                            oneMinusT * oneMinusT * oneMinusT *
+                                    headerHeight * 0.78f +
+                                    3f * oneMinusT * oneMinusT * t *
+                                    headerHeight * 0.96f +
+                                    3f * oneMinusT * t * t *
+                                    headerHeight * 0.88f +
+                                    t * t * t * headerHeight * 0.62f
+
+                        // Move the boundary from the bottom toward
+                        // the final AuthHeader curve.
+                        val baseY = size.height +
+                                (targetY - size.height) * progress
+
+                        // Traveling horizontal wave motion.
+                        val phase =
+                            (t * PI) - (progress * PI * 6.0)
+
+                        val waveOffset =
+                            sin(phase).toFloat() *
+                                    waveAmplitude *
+                                    sin(PI * progress).toFloat()
+
+                        val boundaryY = baseY + waveOffset
+
+                        if (i == 0) {
+                            revealPath.moveTo(targetX, boundaryY)
+                        } else {
+                            revealPath.lineTo(targetX, boundaryY)
+                        }
+                    }
+
+                    revealPath.lineTo(size.width, size.height)
+                    revealPath.lineTo(0f, size.height)
+                    revealPath.close()
+
+                    clipPath(revealPath) {
+                        this@drawWithContent.drawContent()
+                    }
+                }
+            )
+        } else {
+            content(Modifier)
+        }
+    }
+
     val context = LocalContext.current
     val darkTheme = isSystemInDarkTheme()
 
@@ -65,7 +153,20 @@ fun RootContent(component: RootComponent) {
 
     Children(
         stack = component.stack,
-        animation = stackAnimation(slide())
+        animation = stackAnimation { child, otherChild, _ ->
+
+            val isSplashLoginTransition =
+                (child.instance is RootComponent.Child.Login &&
+                        otherChild.instance is RootComponent.Child.Splash) ||
+                        (child.instance is RootComponent.Child.Splash &&
+                                otherChild.instance is RootComponent.Child.Login)
+
+            if (isSplashLoginTransition) {
+                waveAnimator
+            } else {
+                slide()
+            }
+        }
     ) {
 
         when (val child = it.instance) {
@@ -82,7 +183,7 @@ fun RootContent(component: RootComponent) {
 
                     StatusBarBackground(
                         darkTheme,
-                                modifier = Modifier.align(Alignment.TopCenter))
+                        modifier = Modifier.align(Alignment.TopCenter))
                 }
             }
 
